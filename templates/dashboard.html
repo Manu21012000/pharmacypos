@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - AfyaLine Health Center POS{% endblock %}
+
+{% block content %}
+<div class="py-3 py-md-4">
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 text-bg-primary">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <small class="text-white-50 text-uppercase">Today's Sales</small>
+              <div class="fs-4 fw-semibold" id="metric-today-sales">--</div>
+            </div>
+            <i class="bi bi-cash-stack fs-1 opacity-75"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 text-bg-success">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <small class="text-white-50 text-uppercase">Top Product</small>
+              <div class="fw-semibold" id="metric-top-product">--</div>
+            </div>
+            <i class="bi bi-capsule-pill fs-1 opacity-75"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 text-bg-warning">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <small class="text-dark text-uppercase">Low Stock</small>
+              <div class="fw-semibold" id="metric-low-stock">--</div>
+            </div>
+            <i class="bi bi-exclamation-triangle fs-1 opacity-75"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 text-bg-danger">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <small class="text-white-50 text-uppercase">Expiring Soon</small>
+              <div class="fw-semibold" id="metric-expiring">--</div>
+            </div>
+            <i class="bi bi-clock-history fs-1 opacity-75"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center rounded-top-4">
+          <div>
+            <h6 class="mb-0"><i class="bi bi-activity me-1"></i> Recent Activity</h6>
+            <small class="text-muted">Later, hook this to sales, inventory and expiry reports.</small>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="text-muted small mb-0">
+            This area is ready for charts or tables from your reports APIs.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+          <h6 class="mb-2"><i class="bi bi-cash-coin me-1"></i> Quick POS</h6>
+          <p class="text-muted small mb-3">
+            Open the full POS screen for rapid billing at AfyaLine Health Center.
+          </p>
+          <a href="{% url 'pos-screen' %}" class="btn btn-primary w-100">
+            <i class="bi bi-cash-register"></i> Go to POS
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Wire these metrics to your reports API when ready.
+</script>
+{% endblock %}
+
+

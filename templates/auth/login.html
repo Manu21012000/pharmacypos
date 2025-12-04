@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login - AfyaLine Health Center POS{% endblock %}
+
+{% block content %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center"
+     style="background: linear-gradient(rgba(5,57,94,0.85), rgba(5,57,94,0.85)),
+             url('{% static "med2.jpg" %}') center/cover no-repeat fixed;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="card border-0 shadow-lg rounded-4"
+             style="backdrop-filter: blur(10px); background-color: rgba(255,255,255,0.9);">
+          <div class="card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+              <h5 class="fw-bold mb-1">AfyaLine Health Center</h5>
+              <p class="text-muted mb-0">Chemist POS Login</p>
+            </div>
+            <form method="post" novalidate>
+              {% csrf_token %}
+              {% if form.non_field_errors %}
+                <div class="alert alert-danger py-2">
+                  {{ form.non_field_errors }}
+                </div>
+              {% endif %}
+              <div class="mb-3">
+                <label class="form-label small text-muted">Username</label>
+                {{ form.username }}
+              </div>
+              <div class="mb-3">
+                <label class="form-label small text-muted">Password</label>
+                {{ form.password }}
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">
+                Sign in
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
